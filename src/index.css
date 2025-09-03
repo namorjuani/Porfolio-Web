@@ -1,0 +1,39 @@
+/* Base mínima cuando uso Tailwind vía CDN (sin @tailwind) */
+:root {
+  color-scheme: light;
+}
+
+/* Reset suave */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: #f5f5f6;
+  color: #111;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Elementos comunes */
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+input, button, textarea, select { font: inherit; }
+img, picture, video, canvas, svg { display: block; max-width: 100%; }
+
+/* Accesibilidad por defecto */
+:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+
+/* Opcional: contenedor centrado para páginas */
+.container {
+  width: min(100%, 1100px);
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
