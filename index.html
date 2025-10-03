@@ -9,8 +9,22 @@
   <!-- Tailwind vía CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: {} } };
-  </script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          accent: '#0A84FF',
+          accent2: '#30D158',
+          surface: '#F5F5F7',
+          ink: '#111111',
+          graphite: '#8E8E93',
+          purpleApple: '#BF5AF2'
+        },
+        boxShadow: { soft: '0 10px 30px rgba(0,0,0,0.08)' }
+      }
+    }
+  }
+</script>
 </head>
 
   <body>
