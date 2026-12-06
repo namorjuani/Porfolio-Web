@@ -82,7 +82,7 @@ export default function CV() {
                                     </h3>
                                     {p.liveUrl && (
                                         <a className="text-xs text-accent" href={p.liveUrl} target="_blank" rel="noreferrer">
-                                            {stripProtocol(p.liveUrl)}
+                                            {p.liveLabel?.[lang] ?? stripProtocol(p.liveUrl)}
                                         </a>
                                     )}
                                 </div>

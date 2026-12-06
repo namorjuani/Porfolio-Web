@@ -133,7 +133,7 @@ export default function ProjectCard({ p, compact = false }: Props) {
                             rel="noreferrer"
                             onClick={stop}
                         >
-                            {t.projects.live}
+                            {p.liveLabel?.[lang] ?? t.projects.live}
                         </a>
                     )}
                 </div>

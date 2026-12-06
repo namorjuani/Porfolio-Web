@@ -15,7 +15,8 @@ export const projects: Project[] = [
             es: 'En App Store (iOS) · Android en testing',
             en: 'Live on the App Store (iOS) · Android in testing',
         },
-        liveUrl: '', // TODO: link de App Store sin confirmar
+        liveUrl: 'https://apps.apple.com/us/app/together-plans/id6758372382',
+        liveLabel: { es: 'Ver en App Store', en: 'View on App Store' },
         highlights: [
             { es: 'Match y likes entre usuarios', en: 'Matching and likes between users' },
             { es: 'Cloud Functions y reglas de seguridad de Firestore', en: 'Cloud Functions and Firestore security rules' },
@@ -43,7 +44,7 @@ export const projects: Project[] = [
             es: 'Piloto real en un barrio de General Roca',
             en: 'Live pilot in a gated community in General Roca, Argentina',
         },
-        liveUrl: 'https://porteria-digital-8413d.web.app',
+        liveUrl: 'https://accesoya.pro',
         highlights: [
             {
                 es: 'Roles propietario, seguridad y administrador, con alta por invitación o aprobación',
@@ -65,7 +66,7 @@ export const projects: Project[] = [
         },
         tech: ['React', 'TypeScript', 'Firebase', 'Mercado Pago'],
         status: 'published',
-        liveUrl: '', // TODO: URL pública sin confirmar
+        // Sin link público: no se muestra botón.
         highlights: [
             { es: 'Torneos multi-juego con pozo de premios en ARS', en: 'Multi-game tournaments with prize pools in ARS' },
             {

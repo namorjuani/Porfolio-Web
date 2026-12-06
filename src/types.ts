@@ -17,6 +17,7 @@ export type Project = {
     logo?: string;                // logo centrado si no hay cover
     logoBg?: string;              // tailwind classes para fondo del logo (gradient, etc.)
     liveUrl?: string;             // dejar vacío si no hay URL pública confirmada
+    liveLabel?: Localized;        // texto del botón (por defecto "Ver online" / "Visit")
     useIframePreview?: boolean;   // intenta mostrar el live embebido (si el sitio lo permite)
 
     // Links / meta
