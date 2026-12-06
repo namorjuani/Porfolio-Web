@@ -10,7 +10,7 @@ export const personal = {
     whatsappInt: '5492984525796',
     github: 'https://github.com/namorjuani',
     linkedin: 'https://www.linkedin.com/in/juan-ignacio-namor-96319816b/',
-    location: 'Bariloche, Río Negro, AR',
+    location: 'Río Negro, Argentina',
     instagram: 'https://www.instagram.com/namor_juani/',
     avatar: '/avatar.webp',       // poné '' si todavía no tenés
     initials: 'JN',               // usado si no hay foto
