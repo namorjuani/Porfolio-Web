@@ -17,6 +17,7 @@ export const projects: Project[] = [
         },
         liveUrl: 'https://apps.apple.com/us/app/together-plans/id6758372382',
         liveLabel: { es: 'Ver en App Store', en: 'View on App Store' },
+        cvLinkLabel: { es: 'Ver en App Store', en: 'View on App Store' },
         highlights: [
             { es: 'Match y likes entre usuarios', en: 'Matching and likes between users' },
             { es: 'Cloud Functions y reglas de seguridad de Firestore', en: 'Cloud Functions and Firestore security rules' },
@@ -66,7 +67,8 @@ export const projects: Project[] = [
         },
         tech: ['React', 'TypeScript', 'Firebase', 'Mercado Pago'],
         status: 'published',
-        // Sin link público: no se muestra botón.
+        liveUrl: 'https://torneogg.com',
+        liveLabel: { es: 'Ver sitio', en: 'Visit site' },
         highlights: [
             { es: 'Torneos multi-juego con pozo de premios en ARS', en: 'Multi-game tournaments with prize pools in ARS' },
             {

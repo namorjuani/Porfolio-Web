@@ -18,6 +18,7 @@ export type Project = {
     logoBg?: string;              // tailwind classes para fondo del logo (gradient, etc.)
     liveUrl?: string;             // dejar vacío si no hay URL pública confirmada
     liveLabel?: Localized;        // texto del botón (por defecto "Ver online" / "Visit")
+    cvLinkLabel?: Localized;      // texto del link en el CV (por defecto, el dominio sin https://)
     useIframePreview?: boolean;   // intenta mostrar el live embebido (si el sitio lo permite)
 
     // Links / meta
