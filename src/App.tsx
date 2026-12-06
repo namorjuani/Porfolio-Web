@@ -4,60 +4,71 @@ import SkillChip from './components/SkillChip';
 import ProjectCard from './components/ProjectCard';
 import ContactBar from './components/ContactBar';
 import Footer from './components/Footer';
-import { projects } from './data/projects';
+import Section from './components/Section';
+import Experience from './components/Experience';
+import AiWorkflow from './components/AiWorkflow';
+import CV from './pages/CV';
+import { projects, previousProjects } from './data/projects';
+import { useLang } from './i18n/context';
+import { usePath } from './router';
 
-
-export default function App() {
-    const skills = ['React', 'TypeScript', 'CSS', 'Firebase', 'Git'];
-
+function Home() {
+    const { t } = useLang();
 
     return (
-        <div className="min-h-screen w-full bg-gradient-to-b from-surface to-white">
-            <main className="mx-auto w-full max-w-5xl px-4 py-8">
-                <Header />
-                <Hero />
+        <>
+            <Hero />
 
+            <Section id="skills" title={t.skillsTitle}>
+                <div className="flex flex-wrap gap-2">
+                    {t.skills.map((s) => (
+                        <SkillChip key={s} label={s} />
+                    ))}
+                </div>
+            </Section>
 
-                <section id="skills" className="mt-6">
-                    <h2 className="text-sm font-semibold tracking-wide text-neutral-800 mb-3">Skills</h2>
-                    <div className="flex flex-wrap gap-2">
-                        {skills.map((s) => (
-                            <SkillChip key={s} label={s} />
-                        ))}
-                    </div>
-                </section>
+            <Experience />
 
+            <Section id="proyectos" title={t.projects.title}>
+                <p className="text-sm text-neutral-600 -mt-1 mb-4">{t.projects.intro}</p>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {projects.map((p) => (
+                        <ProjectCard key={p.id} p={p} />
+                    ))}
+                </div>
 
-                <section id="proyectos" className="mt-8">
-                    <div className="flex items-baseline justify-between">
-                        <h2 className="text-sm font-semibold tracking-wide text-neutral-800 mb-3">Proyectos</h2>
-                        
-                    </div>
-                    <div className="grid sm:grid-cols-3 gap-4">
-                        {projects.map((p) => (
-                            <ProjectCard key={p.id} p={p} />
-                        ))}
-                    </div>
-                </section>
+                <h3 className="text-xs font-semibold tracking-wide text-neutral-600 mt-8 mb-3">{t.projects.previousTitle}</h3>
+                <div className="grid sm:grid-cols-2 gap-3">
+                    {previousProjects.map((p) => (
+                        <ProjectCard key={p.id} p={p} compact />
+                    ))}
+                </div>
+            </Section>
 
+            <Section id="sobre-mi" title={t.about.title}>
+                <div className="space-y-2 text-sm text-neutral-700 leading-relaxed max-w-3xl">
+                    {t.about.paragraphs.map((para) => (
+                        <p key={para}>{para}</p>
+                    ))}
+                    <p>{t.about.english}</p>
+                </div>
+            </Section>
 
-                <section id="sobre-mi" className="mt-8">
-                    <h2 className="text-sm font-semibold tracking-wide text-neutral-800 mb-3">Sobre mí</h2>
-                    <p className="text-sm text-neutral-700">
-                        Soy desarrollador frontend junior orientado a React. Estoy construyendo proyectos reales
-                        (Ecommerce Web, app de planes mobile) y sigo aprendiendo TypeScript y buenas prácticas.
-                        No tengo experiencia laboral formal todavía; valoro la claridad del código, la accesibilidad
-                        y el rendimiento. Utilizo ChatGPT Plus como asistente para iterar más rápido, pero puedo
-                        explicar mis decisiones técnicas sin depender de la herramienta.
-                    </p>
-                    <p className="text-sm text-neutral-700 mt-2">
-                        Nivel de inglés: lectura técnica básica (en proceso de mejora).
-                    </p>
-                </section>
+            <AiWorkflow />
 
+            <ContactBar />
+        </>
+    );
+}
 
+export default function App() {
+    const path = usePath();
 
-                <ContactBar />
+    return (
+        <div className="min-h-screen w-full bg-gradient-to-b from-surface to-white print:bg-white">
+            <Header />
+            <main className="mx-auto w-full max-w-5xl px-4 py-8 print:p-0 print:max-w-none">
+                {path === '/cv' ? <CV /> : <Home />}
                 <Footer />
             </main>
         </div>

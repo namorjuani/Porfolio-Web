@@ -1,46 +1,95 @@
 import { personal } from '../data/personal';
+import { useLang } from '../i18n/context';
+import { goToSection, linkHandler, navigate, usePath } from '../router';
+import type { Lang } from '../types';
 
-function scrollToAndFlash(id: string) {
-    return (e: React.MouseEvent<HTMLAnchorElement>) => {
-        e.preventDefault();
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        el.classList.add('flash-gradient', 'rounded-2xl');
-        setTimeout(() => el.classList.remove('flash-gradient', 'rounded-2xl'), 900);
-    };
-}
+const LANGS: Lang[] = ['es', 'en'];
 
 export default function Header() {
-    const subject = 'Contacto desde tu portfolio';
-    const body = 'Hola Juani, vi tu portfolio y...';
+    const { lang, setLang, t } = useLang();
+    const path = usePath();
+    const onCv = path === '/cv';
+
     const gmailURL =
         `https://mail.google.com/mail/?view=cm&fs=1` +
         `&to=${encodeURIComponent(personal.email)}` +
-        `&su=${encodeURIComponent(subject)}` +
-        `&body=${encodeURIComponent(body)}`;
+        `&su=${encodeURIComponent(t.contactMsg.emailSubject)}` +
+        `&body=${encodeURIComponent(t.contactMsg.emailBody)}`;
 
     const iconBtn =
         'inline-flex items-center justify-center w-9 h-9 rounded-full border border-neutral-200 hover:bg-white/70 text-neutral-700';
 
-    return (
-        <header className="sticky top-0 z-10 backdrop-blur bg-white/70 border-b border-neutral-200">
-            <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-                <div className="font-semibold tracking-tight">
-                    <span className="bg-gradient-to-r from-accent to-purpleApple bg-clip-text text-transparent">PORTFOLIO WEB</span>
-                </div>
+    const sections = [
+        { id: 'experiencia', label: t.nav.experience },
+        { id: 'proyectos', label: t.nav.projects },
+        { id: 'sobre-mi', label: t.nav.about },
+        { id: 'ia', label: t.nav.ai },
+    ];
 
-                <nav className="hidden sm:flex gap-6 text-sm text-neutral-700">
-                    <a href="#proyectos" onClick={scrollToAndFlash('proyectos')} className="hover:text-ink">Proyectos</a>
-                    <a href="#sobre-mi" onClick={scrollToAndFlash('sobre-mi')} className="hover:text-ink">Sobre mí</a>
-                    {/* Quitamos el CV del header como pediste */}
+    const navLink = 'hover:text-ink whitespace-nowrap';
+
+    return (
+        <header className="no-print sticky top-0 z-10 backdrop-blur bg-white/70 border-b border-neutral-200">
+            <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+                <a href="/" onClick={linkHandler(() => navigate('/'))} className="font-semibold tracking-tight">
+                    <span className="bg-gradient-to-r from-accent to-purpleApple bg-clip-text text-transparent">PORTFOLIO WEB</span>
+                </a>
+
+                <nav className="hidden md:flex gap-5 text-sm text-neutral-700">
+                    {onCv && (
+                        <a href="/" onClick={linkHandler(() => navigate('/'))} className={navLink}>
+                            {t.nav.home}
+                        </a>
+                    )}
+                    {sections.map((s) => (
+                        <a key={s.id} href={`/#${s.id}`} onClick={linkHandler(() => goToSection(s.id))} className={navLink}>
+                            {s.label}
+                        </a>
+                    ))}
+                    <a
+                        href="/cv"
+                        onClick={linkHandler(() => navigate('/cv'))}
+                        className={`${navLink} ${onCv ? 'text-ink font-medium' : ''}`}
+                        aria-current={onCv ? 'page' : undefined}
+                    >
+                        {t.nav.cv}
+                    </a>
                 </nav>
 
-                {/* Iconos: WhatsApp, Email (Gmail), Instagram */}
                 <div className="flex items-center gap-2">
+                    {/* Selector de idioma */}
+                    <div
+                        role="group"
+                        aria-label={t.nav.langLabel}
+                        className="inline-flex rounded-full border border-neutral-200 p-0.5 text-xs font-medium"
+                    >
+                        {LANGS.map((l) => (
+                            <button
+                                key={l}
+                                type="button"
+                                onClick={() => setLang(l)}
+                                aria-pressed={lang === l}
+                                className={`px-2.5 py-1 rounded-full transition ${
+                                    lang === l ? 'bg-ink text-white' : 'text-neutral-600 hover:text-ink'
+                                }`}
+                            >
+                                {l.toUpperCase()}
+                            </button>
+                        ))}
+                    </div>
+
+                    {/* CV en mobile (el nav se oculta) */}
                     <a
-                        className={iconBtn}
-                        href={`https://wa.me/${personal.whatsappInt}?text=${encodeURIComponent('Hola Juan Ignacio, vi tu portfolio')}`}
+                        href="/cv"
+                        onClick={linkHandler(() => navigate('/cv'))}
+                        className="md:hidden text-xs px-2.5 py-1.5 rounded-full border border-neutral-200 text-neutral-700"
+                    >
+                        {t.nav.cv}
+                    </a>
+
+                    <a
+                        className={`${iconBtn} hidden sm:inline-flex`}
+                        href={`https://wa.me/${personal.whatsappInt}?text=${encodeURIComponent(t.contactMsg.whatsapp)}`}
                         target="_blank" rel="noreferrer" title="WhatsApp" aria-label="WhatsApp"
                     >
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -50,7 +99,7 @@ export default function Header() {
                     </a>
 
                     <a
-                        className={iconBtn}
+                        className={`${iconBtn} hidden sm:inline-flex`}
                         href={gmailURL}
                         target="_blank" rel="noreferrer" title="Email (Gmail)" aria-label="Email (Gmail)"
                     >
@@ -62,7 +111,7 @@ export default function Header() {
                     </a>
 
                     <a
-                        className={iconBtn}
+                        className={`${iconBtn} hidden sm:inline-flex`}
                         href={personal.instagram}
                         target="_blank" rel="noreferrer" title="Instagram" aria-label="Instagram"
                     >

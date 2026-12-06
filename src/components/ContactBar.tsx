@@ -1,14 +1,20 @@
 import { personal } from '../data/personal';
+import { useLang } from '../i18n/context';
 
 export default function ContactBar() {
+    const { t } = useLang();
     const items = [
-        { label: 'Email', value: personal.email, href: `mailto:${personal.email}` },
-        { label: 'WhatsApp', value: `+${personal.whatsappInt}`, href: `https://wa.me/${personal.whatsappInt}` },
-        { label: 'Instagram', value: personal.instagram.replace('https://instagram.com/', '@'), href: personal.instagram },
-        { label: 'Ubicación', value: personal.location },
+        { label: t.contact.email, value: personal.email, href: `mailto:${personal.email}` },
+        { label: t.contact.whatsapp, value: `+${personal.whatsappInt}`, href: `https://wa.me/${personal.whatsappInt}` },
+        {
+            label: t.contact.instagram,
+            value: personal.instagram.replace(/^https?:\/\/(www\.)?instagram\.com\//, '@').replace(/\/$/, ''),
+            href: personal.instagram,
+        },
+        { label: t.contact.location, value: personal.location },
     ];
     return (
-        <section className="mt-8 grid sm:grid-cols-4 gap-3" aria-label="contacto">
+        <section className="mt-10 grid sm:grid-cols-4 gap-3" aria-label={t.contact.label}>
             {items.map((c) => (
                 <div key={c.label} className="rounded-xl border border-neutral-200 p-3">
                     <div className="text-xs text-neutral-500">{c.label}</div>
