@@ -42,11 +42,17 @@ img, picture, video, canvas, svg { display: block; max-width: 100%; }
   background-image: linear-gradient(90deg, rgba(10,132,255,.14), rgba(191,90,242,.14));
   transition: background 0.9s ease;
 }
-/* ---------- Impresión del CV (A4) ---------- */
+/* ---------- Impresión del CV (A4, 1 hoja) ---------- */
 @media print {
   @page {
     size: A4;
-    margin: 12mm 14mm;
+    margin: 9mm 11mm;
+  }
+
+  /* Tailwind usa rem: con html a 11.43pt, text-sm (0.875rem) = 10pt exactos.
+     text-xs (fechas, stack, títulos de sección) queda en ~8.6pt. */
+  html {
+    font-size: 11.43pt;
   }
 
   html, body, #root {
@@ -55,12 +61,12 @@ img, picture, video, canvas, svg { display: block; max-width: 100%; }
   }
 
   body {
-    font-size: 10pt;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .no-print {
+  .no-print,
+  .cv-print-hide {
     display: none !important;
   }
 
@@ -71,9 +77,75 @@ img, picture, video, canvas, svg { display: block; max-width: 100%; }
     box-shadow: none !important;
   }
 
+  .cv-sheet,
+  .cv-sheet * {
+    line-height: 1.28 !important;
+  }
+
+  .cv-sheet .cv-section {
+    margin-top: 7px !important;
+  }
+
+  .cv-sheet .cv-section > div {
+    margin-top: 3px !important;
+  }
+
+  .cv-sheet .space-y-3 > * + * {
+    margin-top: 5px !important;
+  }
+
+  .cv-sheet .space-y-1\.5 > * + * {
+    margin-top: 3px !important;
+  }
+
+  .cv-sheet .space-y-0\.5 > * + * {
+    margin-top: 0 !important;
+  }
+
+  /* Highlights de proyectos: una línea corrida en vez de lista */
+  .cv-inline-list {
+    list-style: none !important;
+    padding-left: 0 !important;
+    margin-top: 1px !important;
+  }
+
+  .cv-inline-list > li {
+    display: inline;
+  }
+
+  .cv-inline-list > li:not(:last-child)::after {
+    content: " · ";
+    color: #8e8e93;
+  }
+
+  /* Proyectos anteriores: título y lista en una sola línea */
+  .cv-prev {
+    margin-top: 4px !important;
+  }
+
+  .cv-prev > h3 {
+    display: inline;
+    font-size: 0.875rem;
+    margin-right: 6px;
+  }
+
+  .cv-prev > h3::after {
+    content: ":";
+  }
+
+  .cv-prev > ul {
+    display: inline;
+  }
+
+  .cv-contact {
+    margin-top: 3px !important;
+    column-gap: 10px !important;
+  }
+
   .cv-heading {
     break-after: avoid;
     page-break-after: avoid;
+    padding-bottom: 1px !important;
   }
 
   .cv-avoid-break {

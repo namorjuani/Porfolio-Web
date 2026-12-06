@@ -5,7 +5,7 @@ import { useLang } from '../i18n/context';
 
 function CvSection({ title, children }: { title: string; children: ReactNode }) {
     return (
-        <section className="mt-5">
+        <section className="cv-section mt-5">
             <h2 className="cv-heading text-xs font-semibold uppercase tracking-wider text-accent border-b border-neutral-200 pb-1">{title}</h2>
             <div className="mt-2">{children}</div>
         </section>
@@ -35,7 +35,7 @@ export default function CV() {
                 <header>
                     <h1 className="text-2xl font-semibold tracking-tight">{personal.name}</h1>
                     <p className="text-sm font-medium text-neutral-700 mt-0.5">{personal.title[lang]}</p>
-                    <p className="text-xs text-neutral-600 mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                    <p className="cv-contact text-xs text-neutral-600 mt-2 flex flex-wrap gap-x-3 gap-y-1">
                         <a href={`mailto:${personal.email}`}>{personal.email}</a>
                         <span>+{personal.whatsappInt}</span>
                         <span>{personal.location}</span>
@@ -88,7 +88,7 @@ export default function CV() {
                                 </div>
                                 {p.availability && <p className="text-xs text-neutral-600">{p.availability[lang]}</p>}
                                 {p.highlights && (
-                                    <ul className="mt-1 text-sm text-neutral-800 list-disc pl-5 space-y-0.5">
+                                    <ul className="cv-inline-list mt-1 text-sm text-neutral-800 list-disc pl-5 space-y-0.5">
                                         {p.highlights.map((h) => (
                                             <li key={h.es}>{h[lang]}</li>
                                         ))}
@@ -99,14 +99,16 @@ export default function CV() {
                         ))}
                     </div>
 
-                    <h3 className="text-xs font-semibold text-neutral-600 mt-4">{t.cv.previousProjects}</h3>
-                    <ul className="mt-1 text-sm text-neutral-800 list-disc pl-5 space-y-0.5">
+                    <div className="cv-prev mt-4">
+                    <h3 className="text-xs font-semibold text-neutral-600">{t.cv.previousProjects}</h3>
+                    <ul className="cv-inline-list mt-1 text-sm text-neutral-800 list-disc pl-5 space-y-0.5">
                         {previousProjects.map((p) => (
                             <li key={p.id}>
-                                <b>{p.title}</b> — {p.description[lang]} <i className="text-neutral-500">{p.tech.join(' · ')}</i>
+                                <b>{p.title}</b><span className="cv-print-hide"> — {p.description[lang]}</span> <i className="text-neutral-500">{p.tech.join(' · ')}</i>
                             </li>
                         ))}
                     </ul>
+                    </div>
                 </CvSection>
 
                 <CvSection title={t.cv.ai}>
